@@ -24,7 +24,10 @@
     getMonthPrefix,
     escapeHtml,
     calculateStreak,
-    sortTasksByTime
+    sortTasksByTime,
+    sortTasksForDisplay,
+    captureTaskPositions,
+    playTaskReorder
   } = window.ZenUtils;
 
   const isMac = navigator.platform.toUpperCase().includes('MAC');
@@ -379,8 +382,10 @@
   // ========================================================================
   function renderInspector() {
     const dark = Boolean(appState.settings.darkMode);
+    // Captured before the list is rewritten so cards can slide to their new spot
+    const previousPositions = captureTaskPositions(elInspectorTaskList);
     elInspectorDate.textContent = formatInspectorDate(selectedDate);
-    const dayTasks = sortTasksByTime(
+    const dayTasks = sortTasksForDisplay(
       appState.tasks.filter((t) => t.date === selectedDate)
     );
     const done = dayTasks.filter((t) => t.done).length;
@@ -428,6 +433,8 @@
         `;
       })
       .join('');
+
+    playTaskReorder(elInspectorTaskList, previousPositions);
 
     elInspectorTaskList.querySelectorAll('[data-action="toggle"]').forEach((btn) => {
       btn.addEventListener('click', async () => {

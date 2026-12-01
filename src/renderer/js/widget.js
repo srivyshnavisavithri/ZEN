@@ -13,7 +13,9 @@
     setCategories,
     escapeHtml,
     calculateStreak,
-    sortTasksByTime
+    sortTasksForDisplay,
+    captureTaskPositions,
+    playTaskReorder
   } = window.ZenUtils;
 
   let appState = { tasks: [], settings: {} };
@@ -59,13 +61,15 @@
   function render() {
     applyTheme();
     const dark = Boolean(appState.settings.darkMode);
+    // Captured before the list is rewritten so cards can slide to their new spot
+    const previousPositions = captureTaskPositions(elTaskList);
     const todayStr = getTodayStr();
     elDate.textContent = formatInspectorDate(todayStr);
 
     const streak = calculateStreak(appState.tasks, todayStr);
     elStreakBadge.innerHTML = `${icon('flame', 12)} <span>${streak} ${streak === 1 ? 'Day' : 'Days'}</span>`;
 
-    const todayTasks = sortTasksByTime(
+    const todayTasks = sortTasksForDisplay(
       appState.tasks.filter((t) => t.date === todayStr)
     );
     const doneCount = todayTasks.filter((t) => t.done).length;
@@ -99,6 +103,8 @@
         `;
       })
       .join('');
+
+    playTaskReorder(elTaskList, previousPositions);
 
     elTaskList.querySelectorAll('[data-action="toggle"]').forEach((btn) => {
       btn.addEventListener('click', async () => {

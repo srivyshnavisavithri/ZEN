@@ -273,6 +273,49 @@
     });
   }
 
+  // Shared display order for the Day Inspector and Today's Focus (widget):
+  // unfinished tasks first, finished ones sink to the bottom. Each group keeps
+  // the existing time/createdAt order, so nothing reshuffles inside a group.
+  function sortTasksForDisplay(tasks) {
+    const ordered = sortTasksByTime(tasks);
+    return [
+      ...ordered.filter((t) => !t.done),
+      ...ordered.filter((t) => t.done)
+    ];
+  }
+
+  // FLIP helpers: remember where each card was, then slide it to its new spot
+  // after the list is re-rendered, so ticking a task animates instead of jumping.
+  const TASK_REORDER_MS = 220;
+
+  function captureTaskPositions(container) {
+    const positions = new Map();
+    if (!container) return positions;
+    container.querySelectorAll('[data-id]').forEach((el) => {
+      positions.set(el.dataset.id, el.getBoundingClientRect().top);
+    });
+    return positions;
+  }
+
+  function playTaskReorder(container, previousPositions) {
+    if (!container || !previousPositions || previousPositions.size === 0) return;
+    container.querySelectorAll('[data-id]').forEach((el) => {
+      const previousTop = previousPositions.get(el.dataset.id);
+      if (previousTop === undefined) return; // freshly added card: no slide
+      const delta = previousTop - el.getBoundingClientRect().top;
+      if (Math.abs(delta) < 1) return;
+      el.style.transition = 'none';
+      el.style.transform = `translateY(${delta}px)`;
+      requestAnimationFrame(() => {
+        el.style.transition = `transform ${TASK_REORDER_MS}ms ease`;
+        el.style.transform = '';
+        el.addEventListener('transitionend', () => {
+          el.style.transition = '';
+        }, { once: true });
+      });
+    });
+  }
+
   global.ZenUtils = {
     MONTHS_FULL,
     MONTHS_SHORT,
@@ -293,7 +336,10 @@
     getMonthPrefix,
     escapeHtml,
     calculateStreak,
-    sortTasksByTime
+    sortTasksByTime,
+    sortTasksForDisplay,
+    captureTaskPositions,
+    playTaskReorder
   };
 })(window);
 
