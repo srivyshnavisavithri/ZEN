@@ -1,0 +1,56 @@
+{
+  "name": "zen-planner",
+  "productName": "ZEN",
+  "version": "1.0.0",
+  "description": "ZEN - Local, always-on-top desktop to-do list and monthly calendar app with AI planning",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac"
+  },
+  "keywords": [
+    "electron",
+    "planner",
+    "todo",
+    "calendar",
+    "widget"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.1.1"
+  },
+  "build": {
+    "appId": "com.zen.app",
+    "productName": "ZEN",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/@fontsource/inter/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "assets/icon.png",
+      "category": "public.app-category.productivity"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:;" />
+  <title>ZEN Widget</title>
+  <link rel="stylesheet" href="styles/variables.css" />
+  <link rel="stylesheet" href="styles/widget.css" />
+</head>
+<body>
+  <div class="widget-shell">
+    <!-- Draggable Header -->
+    <header class="widget-header">
+      <div class="widget-brand">
+        <div class="logo-squares" aria-hidden="true">
+          <span class="sq sq-ruby"></span>
+          <span class="sq sq-orange"></span>
+          <span class="sq sq-green"></span>
+        </div>
+        <span class="widget-zen">ZEN</span>
+        <span class="widget-today-pill">TODAY</span>
+      </div>
+      <div class="widget-win-actions">
+        <button type="button" class="widget-icon-btn" id="widget-open-main" title="Open Full Planner"></button>
+        <button type="button" class="widget-icon-btn" id="widget-hide-btn" title="Hide Widget"></button>
+      </div>
+    </header>
+
+    <!-- Date + Progress + Streak -->
+    <div class="widget-summary">
+      <div class="widget-summary-top">
+        <div>
+          <div class="widget-eyebrow">TODAY'S FOCUS</div>
+          <div class="widget-date" id="widget-date">NOV 29, 2026</div>
+        </div>
+        <div class="widget-badges">
+          <span class="widget-streak-badge" id="widget-streak-badge">0 Days</span>
+          <span class="widget-progress-badge" id="widget-progress-badge">0/0 done</span>
+        </div>
+      </div>
+      <div class="widget-progress-track">
+        <div class="widget-progress-fill" id="widget-progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Today's Tasks -->
+    <div class="widget-task-list" id="widget-task-list"></div>
+
+    <!-- Quick Add Footer -->
+    <form class="widget-quick-add" id="widget-quick-form">
+      <input
+        type="text"
+        id="widget-add-input"
+        class="widget-input"
+        placeholder="Quick add for today..."
+        autocomplete="off"
+      />
+      <button type="submit" class="widget-add-btn" id="widget-add-btn" title="Add Task for Today"></button>
+    </form>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/widget.js"></script>
+</body>
+</html>
+

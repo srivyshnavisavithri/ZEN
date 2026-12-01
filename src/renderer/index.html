@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:;" />
+  <title>ZEN</title>
+  <link rel="stylesheet" href="styles/variables.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-row topbar-row-1">
+        <div class="brand-group">
+          <div class="logo-squares" aria-hidden="true">
+            <span class="sq sq-ruby"></span>
+            <span class="sq sq-orange"></span>
+            <span class="sq sq-green"></span>
+          </div>
+          <span class="brand-divider"></span>
+          <span class="brand-zen">ZEN</span>
+        </div>
+
+        <div class="month-nav-group">
+          <div class="month-bar" id="month-bar">
+            <button type="button" class="month-arrow-btn" id="btn-prev-month" title="Previous Month"></button>
+            <div class="month-tabs" id="month-tabs"></div>
+            <button type="button" class="month-arrow-btn" id="btn-next-month" title="Next Month"></button>
+          </div>
+          <input type="number" id="year-input" class="year-input" min="1970" max="2100" aria-label="Year" />
+        </div>
+      </div>
+
+      <div class="topbar-row topbar-row-2">
+        <div class="header-stats-pill" id="header-stats-pill">
+          <span class="stat-item stat-done" id="stat-done"></span>
+          <span class="stat-sep"></span>
+          <span class="stat-item stat-pending" id="stat-pending"></span>
+        </div>
+
+        <button type="button" class="btn-ruby btn-paste-work" id="btn-paste-work" title="Paste Work & AI Auto-Split (Ctrl/Cmd+Shift+V)">
+          <span class="btn-icon" id="paste-work-icon"></span>
+          <span class="btn-label">Paste Work</span>
+          <span class="ai-split-chip">AI Split</span>
+        </button>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-square-btn" id="btn-dark-mode" title="Toggle Dark Mode"></button>
+          <button type="button" class="icon-square-btn" id="btn-toggle-widget" title="Show/Hide Always-On-Top Widget"></button>
+          <button type="button" class="icon-square-btn" id="btn-settings" title="Settings"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Workspace -->
+    <main class="workspace">
+      <!-- Left Card: Monthly Planner -->
+      <section class="card planner-card">
+        <div class="planner-header">
+          <div class="planner-title-block">
+            <div class="eyebrow-row">
+              <span class="section-eyebrow">MONTHLY PLANNER</span>
+              <span class="days-badge" id="days-in-month-badge">31 Days</span>
+            </div>
+            <h1 class="planner-title" id="planner-title">
+              <span class="title-strong">THIS MONTH</span>
+              <span class="title-month" id="planner-month-year">- January 2026</span>
+            </h1>
+          </div>
+
+          <div class="filter-chips" id="filter-chips"></div>
+        </div>
+
+        <div class="weekday-band" id="weekday-band"></div>
+
+        <div class="calendar-grid" id="calendar-grid"></div>
+
+        <footer class="planner-footer">
+          <div class="legend-row" id="legend-row"></div>
+          <div class="footer-hint" id="footer-hint"></div>
+        </footer>
+      </section>
+
+      <!-- Right Column -->
+      <aside class="right-column">
+        <!-- 1. Day Inspector -->
+        <section class="card inspector-card">
+          <div class="inspector-header">
+            <div>
+              <div class="section-eyebrow">DAY INSPECTOR</div>
+              <h2 class="inspector-date" id="inspector-date">JAN 15, 2026</h2>
+            </div>
+            <span class="inspector-done-badge" id="inspector-done-badge">0/0 Done</span>
+          </div>
+
+          <button type="button" class="btn-outline btn-carry-over" id="btn-carry-over"></button>
+
+          <div class="inspector-task-list" id="inspector-task-list"></div>
+
+          <div class="quick-add-section">
+            <div class="quick-add-header">
+              <span class="quick-add-title">Quick Add Task</span>
+              <span class="quick-add-hint">Press enter to save</span>
+            </div>
+            <input
+              type="text"
+              id="quick-add-title"
+              class="text-input"
+              placeholder="e.g. Read Freud Chapter 4 &amp; 5..."
+              autocomplete="off"
+            />
+            <div class="quick-add-controls">
+              <select id="quick-add-category" class="select-input" aria-label="Category"></select>
+              <input type="time" id="quick-add-time" class="time-input" value="10:00" aria-label="Time" />
+            </div>
+            <button type="button" class="btn-ruby btn-add-day" id="btn-add-day"></button>
+          </div>
+        </section>
+
+        <!-- 2. Consistency Streak Card -->
+        <section class="card streak-card" id="streak-card">
+          <div class="streak-icon-box" id="streak-icon-box"></div>
+          <div class="streak-text">
+            <div class="streak-title">Consistency Streak</div>
+            <div class="streak-sub" id="streak-sub">0 days streak active</div>
+          </div>
+          <div class="streak-badge" id="streak-badge">0 Days</div>
+        </section>
+
+        <!-- 3. ZEN AI Planner Card -->
+        <section class="card ai-card" id="ai-card">
+          <div class="ai-card-header">
+            <div class="ai-icon-box" id="ai-icon-box"></div>
+            <div class="ai-title-meta">
+              <div class="ai-title-row">
+                <span class="ai-title">ZEN AI Planner</span>
+                <span class="ai-version-badge">v2.5</span>
+              </div>
+              <div class="ai-status-line" id="ai-status-line">No API key</div>
+            </div>
+            <span class="ai-active-badge" id="ai-active-badge">No Key</span>
+          </div>
+
+          <div class="ai-quick-actions">
+            <button type="button" class="ai-action-chip" id="btn-ai-autosplit"></button>
+            <button type="button" class="ai-action-chip" id="btn-ai-balance"></button>
+            <button type="button" class="ai-action-chip" id="btn-ai-carryover"></button>
+          </div>
+
+          <div class="ai-prompt-row">
+            <div class="ai-input-wrap">
+              <input
+                type="text"
+                id="ai-command-input"
+                class="ai-command-input"
+                placeholder="Ask AI to balance, redistribute, or schedule..."
+                autocomplete="off"
+              />
+              <span class="kbd-hint" id="ai-kbd-hint">Ctrl+K</span>
+            </div>
+            <button type="button" class="btn-ruby btn-ai-send" id="btn-ai-send" title="Send AI Command"></button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Modal Backdrop -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="section-eyebrow" id="modal-eyebrow">DIALOG</span>
+          <h3 class="modal-title" id="modal-title">Modal</h3>
+        </div>
+        <button type="button" class="icon-close-btn" id="modal-close-btn" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer hidden" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+

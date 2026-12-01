@@ -1,0 +1,222 @@
+/* ==========================================================================
+   ZEN — Design Tokens & Theme Variables (Light + Dark Maroon Mode)
+   All colors and theme values live here.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../../../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2');
+}
+
+:root {
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Core Ruby Palette */
+  --ruby: #8E1025;
+  --ruby-dark: #6B0A1A;
+  --ruby-light: #C8283A;
+  --ruby-tint: #FDF2F4;
+  --ruby-tint-strong: #FCE7EB;
+  --ruby-border: #E8B4BE;
+
+  /* Logo Accent Squares */
+  --logo-ruby: #8E1025;
+  --logo-orange: #D97706;
+  --logo-green: #16A34A;
+
+  /* Surfaces & Backgrounds (Light Mode) */
+  --bg-page: #F3F4F7;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F8F9FB;
+  --bg-band: #EEF1F6;
+  --bg-hover: #F5F7FA;
+  --bg-input: #FFFFFF;
+  --bg-empty-cell: #FAFAFC;
+  --bg-streak: #FDF2F4;
+  --border-streak: #F2CCD4;
+
+  /* Text Colors (Light Mode) */
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
+  --text-faint: #9CA3AF;
+  --text-on-ruby: #FFFFFF;
+
+  /* Borders & Dividers */
+  --border-color: #E2E5EC;
+  --border-strong: #CBD2DF;
+  --border-dashed: #E2E5EC;
+
+  /* Progress & Status */
+  --track-bg: #E5E7EB;
+  --status-green-bg: #ECFDF5;
+  --status-green-border: #A7F3D0;
+  --status-green-text: #15803D;
+  --status-red-bg: #FEF2F2;
+  --status-red-border: #FECACA;
+  --status-red-text: #B91C1C;
+  --status-amber-text: #B45309;
+
+  /* Category Colors (Light Mode) */
+  /* 1. Fitness (Green) */
+  --cat-fitness-dot: #16A34A;
+  --cat-fitness-bg: #ECFDF5;
+  --cat-fitness-border: #86EFAC;
+  --cat-fitness-text: #166534;
+  --cat-fitness-active-bg: #166534;
+  --cat-fitness-active-text: #FFFFFF;
+
+  /* 2. College Work (Blue) */
+  --cat-college-dot: #0284C7;
+  --cat-college-bg: #EFF6FF;
+  --cat-college-border: #93C5FD;
+  --cat-college-text: #1D4ED8;
+  --cat-college-active-bg: #1D4ED8;
+  --cat-college-active-text: #FFFFFF;
+
+  /* 3. Personal (Pink) */
+  --cat-personal-dot: #DB2777;
+  --cat-personal-bg: #FDF2F8;
+  --cat-personal-border: #F9A8D4;
+  --cat-personal-text: #BE185D;
+  --cat-personal-active-bg: #BE185D;
+  --cat-personal-active-text: #FFFFFF;
+
+  /* 4. Psychology (Yellow / Amber) */
+  --cat-psychology-dot: #D97706;
+  --cat-psychology-bg: #FEF9C3;
+  --cat-psychology-border: #FDE047;
+  --cat-psychology-text: #854D0E;
+  --cat-psychology-active-bg: #A16207;
+  --cat-psychology-active-text: #FFFFFF;
+
+  /* 5. Coding (Violet) */
+  --cat-coding-dot: #7C3AED;
+  --cat-coding-bg: #F5F3FF;
+  --cat-coding-border: #C4B5FD;
+  --cat-coding-text: #6D28D9;
+  --cat-coding-active-bg: #6D28D9;
+  --cat-coding-active-text: #FFFFFF;
+
+  /* Radii (Sharp / slightly rounded 2-6px) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-dropdown: 0 6px 18px rgba(17, 24, 39, 0.12);
+  --shadow-modal: 0 18px 42px rgba(17, 24, 39, 0.22);
+  --shadow-selected: 0 0 0 2px rgba(142, 16, 37, 0.16);
+}
+
+/* ==========================================================================
+   Dark Mode Theme (Deep Maroon-Black)
+   ========================================================================== */
+[data-theme="dark"] {
+  --ruby: #C8283A;
+  --ruby-dark: #9E1828;
+  --ruby-light: #E2485B;
+  --ruby-tint: #381018;
+  --ruby-tint-strong: #4A141E;
+  --ruby-border: #7B2535;
+
+  --bg-page: #1A0509;
+  --bg-card: #2A0A10;
+  --bg-subtle: #330E15;
+  --bg-band: #361018;
+  --bg-hover: #3D131B;
+  --bg-input: #22070C;
+  --bg-empty-cell: #22080D;
+  --bg-streak: #350D15;
+  --border-streak: #66202E;
+
+  --text-primary: #FCECEF;
+  --text-secondary: #E4BFC7;
+  --text-muted: #B98E97;
+  --text-faint: #8B606A;
+  --text-on-ruby: #FFFFFF;
+
+  --border-color: #491922;
+  --border-strong: #672633;
+  --border-dashed: #491922;
+
+  --track-bg: #451821;
+  --status-green-bg: #0D2D1E;
+  --status-green-border: #1C5A3B;
+  --status-green-text: #6EE7B7;
+  --status-red-bg: #3D1218;
+  --status-red-border: #7A232E;
+  --status-red-text: #FCA5A5;
+  --status-amber-text: #FCD34D;
+
+  /* Category Colors (Dark Mode tuned for readability on #2A0A10) */
+  --cat-fitness-dot: #4ADE80;
+  --cat-fitness-bg: #0F2E1E;
+  --cat-fitness-border: #1F5E3D;
+  --cat-fitness-text: #86EFAC;
+  --cat-fitness-active-bg: #16A34A;
+  --cat-fitness-active-text: #FFFFFF;
+
+  --cat-college-dot: #38BDF8;
+  --cat-college-bg: #0E253D;
+  --cat-college-border: #1E4D7B;
+  --cat-college-text: #93C5FD;
+  --cat-college-active-bg: #0284C7;
+  --cat-college-active-text: #FFFFFF;
+
+  --cat-personal-dot: #F472B6;
+  --cat-personal-bg: #3A1228;
+  --cat-personal-border: #72244F;
+  --cat-personal-text: #F9A8D4;
+  --cat-personal-active-bg: #DB2777;
+  --cat-personal-active-text: #FFFFFF;
+
+  --cat-psychology-dot: #FACC15;
+  --cat-psychology-bg: #332609;
+  --cat-psychology-border: #6B4E12;
+  --cat-psychology-text: #FDE047;
+  --cat-psychology-active-bg: #CA8A04;
+  --cat-psychology-active-text: #FFFFFF;
+
+  --cat-coding-dot: #A78BFA;
+  --cat-coding-bg: #251A40;
+  --cat-coding-border: #453468;
+  --cat-coding-text: #C4B5FD;
+  --cat-coding-active-bg: #7C3AED;
+  --cat-coding-active-text: #FFFFFF;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-dropdown: 0 8px 20px rgba(0, 0, 0, 0.55);
+  --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.7);
+  --shadow-selected: 0 0 0 2px rgba(200, 40, 58, 0.35);
+}
+
