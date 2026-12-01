@@ -15,7 +15,8 @@
     calculateStreak,
     sortTasksForDisplay,
     captureTaskPositions,
-    playTaskReorder
+    playTaskReorder,
+    showBridgeMissingNotice
   } = window.ZenUtils;
 
   let appState = { tasks: [], settings: {} };
@@ -118,6 +119,10 @@
   }
 
   async function init() {
+    if (!window.zenApi) {
+      showBridgeMissingNotice();
+      return;
+    }
     appState = await window.zenApi.getState();
     setCategories(appState.categories);
     render();

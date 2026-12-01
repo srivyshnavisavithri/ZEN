@@ -316,6 +316,24 @@
     });
   }
 
+  // The renderer can only run inside Electron: zenApi comes from the preload
+  // bridge. If it is missing, this page was opened directly in a browser, where
+  // there is no main process to load or sync state with.
+  function showBridgeMissingNotice() {
+    document.body.innerHTML = `
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;background:#F3F4F7;color:#1F2937;">
+        <div style="max-width:440px;padding:28px 32px;border:1px solid #E4E4EB;border-radius:14px;background:#FFFFFF;box-shadow:0 10px 30px rgba(0,0,0,0.08);">
+          <div style="font-size:15px;font-weight:700;color:#8E1025;margin-bottom:8px;">ZEN can't run here</div>
+          <div style="font-size:13px;line-height:1.6;">
+            This window was opened directly in a browser, so it has no connection to the ZEN app process — no tasks can load, save, or sync with the other window.
+          </div>
+          <div style="font-size:13px;line-height:1.6;margin-top:10px;">
+            Run ZEN instead with <code style="padding:1px 5px;border-radius:4px;background:#F3F4F7;">npm install</code> then <code style="padding:1px 5px;border-radius:4px;background:#F3F4F7;">npm start</code> from the project folder, or install the built ZEN app and open it normally.
+          </div>
+        </div>
+      </div>`;
+  }
+
   global.ZenUtils = {
     MONTHS_FULL,
     MONTHS_SHORT,
@@ -339,7 +357,8 @@
     sortTasksByTime,
     sortTasksForDisplay,
     captureTaskPositions,
-    playTaskReorder
+    playTaskReorder,
+    showBridgeMissingNotice
   };
 })(window);
 

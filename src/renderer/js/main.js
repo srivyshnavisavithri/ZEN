@@ -27,7 +27,8 @@
     sortTasksByTime,
     sortTasksForDisplay,
     captureTaskPositions,
-    playTaskReorder
+    playTaskReorder,
+    showBridgeMissingNotice
   } = window.ZenUtils;
 
   const isMac = navigator.platform.toUpperCase().includes('MAC');
@@ -1583,6 +1584,10 @@
   // Bootstrap
   // ========================================================================
   async function init() {
+    if (!window.zenApi) {
+      showBridgeMissingNotice();
+      return;
+    }
     initStaticChrome();
     appState = await window.zenApi.getState();
     setCategories(appState.categories);
