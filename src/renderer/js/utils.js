@@ -273,7 +273,7 @@
     });
   }
 
-  // Shared display order for the Day Inspector and Today's Focus (widget):
+  // Shared display order for the Day Inspector in the main window and widget:
   // unfinished tasks first, finished ones sink to the bottom. Each group keeps
   // the existing time/createdAt order, so nothing reshuffles inside a group.
   function sortTasksForDisplay(tasks) {
